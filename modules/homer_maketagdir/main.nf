@@ -2,6 +2,21 @@
 
 process TAGDIR {
 
+    label 'process_medium'
+    container 'ghcr.io/bf528/homer_samtools:latest'
+    publishDir params.outdir, mode:'copy'
+
+    input:
+    tuple val(sample_id), path(bam)
+
+    output:
+    tuple val(sample_id), path("${sample_id}_tags")
+
+    shell:
+    """
+    makeTagDirectory ${sample_id}_tags/ ${bam}
+    """
+
 
     stub:
     """

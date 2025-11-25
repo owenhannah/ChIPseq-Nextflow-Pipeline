@@ -1,0 +1,17 @@
+name: project3_env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.10
+  - ipykernel
+  - numpy
+  - pandas
+  - matplotlib
+  - seaborn
+  - jupyterlab
+  - scipy
+  - scikit-learn
+  - pip
+

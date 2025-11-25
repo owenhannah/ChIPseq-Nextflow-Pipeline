@@ -2,6 +2,20 @@
 
 process POS2BED {
 
+    label 'process_medium'
+    container 'ghcr.io/bf528/homer_samtools:latest'
+    publishDir params.outdir, mode:'copy'
+
+    input:
+    tuple val(rep), path(homer_txt)
+
+    output:
+    tuple val(rep), path("${homer_txt.baseName}.bed")
+
+    shell:
+    """
+    pos2bed.pl ${homer_txt} > ${homer_txt.baseName}.bed
+    """
 
     stub:
     """

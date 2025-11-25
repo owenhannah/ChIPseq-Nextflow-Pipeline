@@ -2,6 +2,25 @@
 
 process BAMCOVERAGE {
 
+    label 'process_medium'
+    container 'ghcr.io/bf528/deeptools:latest'
+    publishDir params.outdir, mode:'copy'
+
+    input:
+    tuple val(sample_id), path(bam), path(bai)
+
+    output:
+    tuple val(sample_id), path("${sample_id}.bw")
+
+    shell:
+    """
+    bamCoverage \
+        --bam ${bam} \
+        --outFileName ${sample_id}.bw \
+        --normalizeUsing CPM \
+        --binSize 10
+    """
+
 
     stub:
     """
